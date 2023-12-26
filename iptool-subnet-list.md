@@ -6,14 +6,17 @@ The `subnet list` command of `iptool` is meant to be a quick reference when tryi
 
 Use the `subnet list` command to display a cheat sheet for all IPv4 subnets.
 
-## Command
-The command prints all subnet masks by default.
+## Output
+
+### Default
+By default the command prints all subnet masks:
+
+**Command**
 ```
 iptool subnet list
 ```
-### Output
+**Output**
 ```
-PS C:\> iptool subnet list
 CIDR  Subnet Mask      Addresses   Wildcard Mask
 --------------------------------------------------
  /32  255.255.255.255  1           0.0.0.0
@@ -49,4 +52,21 @@ CIDR  Subnet Mask      Addresses   Wildcard Mask
   /2  192.0.0.0        1073741824  63.255.255.255
   /1  128.0.0.0        2147483648  127.255.255.255
   /0  0.0.0.0          4294967295  255.255.255.255
+```
+
+### Selection
+Use the `--prefix-lengths` (or `-p`) flag to select the prefixes to display:
+
+**Command**
+```
+iptool subnet list --prefix-lengths 8,16,24,30
+```
+**Output**
+```
+CIDR  Subnet Mask      Addresses   Wildcard Mask
+--------------------------------------------------
+  /8  255.0.0.0        16777216    0.255.255.255
+ /16  255.255.0.0      65536       0.0.255.255
+ /24  255.255.255.0    256         0.0.0.255
+ /30  255.255.255.252  4           0.0.0.3
 ```
