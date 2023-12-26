@@ -4,7 +4,14 @@ The `subnet list` command of `iptool` is meant to be a quick reference when tryi
 
 ## Usage
 
-Use the `subnet list` command to display a cheat sheet for all IPv4 subnets:
+Use the `subnet list` command to display a cheat sheet for all IPv4 subnets.
+
+## Command
+The command prints all subnet masks by default.
+```
+iptool subnet list
+```
+### Output
 ```
 PS C:\> iptool subnet list
 CIDR  Subnet Mask      Addresses   Wildcard Mask
