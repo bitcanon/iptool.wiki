@@ -41,11 +41,11 @@ Here are the different ways you can use the `inspect` command:
 ### Default
 By default the output of the command is pretty basic:
 
-**Command**:
+**Command**
 ```
 iptool inspect 10.0.0.1 255.255.255.0
 ```
-**Output**:
+**Output**
 ```
 Address Details:
  IPv4 address       : 10.0.0.1
