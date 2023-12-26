@@ -1,3 +1,9 @@
+## Introduction
+
+The `subnet list` command of `iptool` is meant to be a quick reference when trying to calculate the size of a subnet.
+
+## Usage
+
 Use the `subnet list` command to display a cheat sheet for all IPv4 subnets:
 ```
 PS C:\> iptool subnet list
