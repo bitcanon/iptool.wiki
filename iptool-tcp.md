@@ -1,4 +1,4 @@
-Use the `iptool tcp` command:
+Use the `iptool tcp` command to show help:
 ```
 A collection of tools for interacting with TCP packets.
 
