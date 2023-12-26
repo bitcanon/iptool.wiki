@@ -66,11 +66,11 @@ Network Details:
 ### Verbose
 Run the command with the `--verbose` (or `-v`) flag to show detailed information:
 
-**Command**:
+**Command**
 ```
 iptool inspect 10.0.0.1 255.255.255.0 --verbose
 ```
-**Output**:
+**Output**
 ```
 Address Details:
  IPv4 address       : 10.0.0.1
