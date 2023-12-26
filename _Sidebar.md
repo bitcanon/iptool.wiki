@@ -1,13 +1,14 @@
 ## FAQs
 1. [[FAQs]]
 
-## Commands
+## Command Groups
 
-### Inspect
-1. [[Using the inspect command|Using-the-inspect-command]]
+### Inspect Commands
+1. [[iptool inspect|iptool-inspect]]
 
-### Subnet
-1. [[Using the subnetting cheat sheet|Using-the-subnetting-cheat-sheet]]
+### Subnet Commands
+1. [[iptool subnet list|iptool-subnet-list]]
 
-### TCP
-1. [[Using the TCP ping command|Using-the-TCP-ping-command]]
+### TCP Commands
+1. [[iptool tcp|iptool-tcp]]
+1. [[iptool tcp ping|iptool-tcp-ping]]
