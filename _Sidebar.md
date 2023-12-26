@@ -11,4 +11,4 @@
 
 ### TCP Commands
 * [[iptool tcp|iptool-tcp]]
-* [[IPTool TCP Ping|iptool-tcp-ping]]
+* [[iptool tcp ping|iptool-tcp-ping]]
