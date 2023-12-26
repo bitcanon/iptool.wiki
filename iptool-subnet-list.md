@@ -1,4 +1,4 @@
-Use the `subnet list` command to display a subnettings cheat sheet:
+Use the `subnet list` command to display a cheat sheet for all IPv4 subnets:
 ```
 PS C:\> iptool subnet list
 CIDR  Subnet Mask      Addresses   Wildcard Mask
