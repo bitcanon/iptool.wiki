@@ -4,7 +4,18 @@ The `subnet list` command of `iptool` is meant to be a quick reference when tryi
 
 ## Usage
 
-Use the `subnet list` command to display a cheat sheet for all IPv4 subnets.
+Use the `iptool subnet list` command to display a cheat sheet for all IPv4 subnets.
+```
+Usage:
+  iptool subnet list [flags]
+
+Aliases:
+  list, ls
+
+Flags:
+  -h, --help                  help for list
+  -p, --prefix-lengths ints   a list of prefix lengths (0-32)
+```
 
 ## Output
 
