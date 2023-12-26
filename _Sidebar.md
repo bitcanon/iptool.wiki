@@ -1,22 +1,13 @@
 ## FAQs
 1. [[FAQs]]
 
-## Container Image Usage
-1. [[Which container image to use|Which-Container-image-to-use]]
-1. [[Starting a container|Starting-a-container]]
-1. [[Updating the vaultwarden image|Updating-the-vaultwarden-image]]
-1. [[Using Docker Compose|Using-Docker-Compose]]
-1. [[Using Podman|Using-Podman]]
+## Commands
 
-## Deployment
-1. [[Building your own docker image|Building-your-own-docker-image]]
-1. [[Building binary|Building-binary]]
-1. [[Pre-built binaries|Pre-built-binaries]]
-1. [[Third-party packages|Third-party-packages]]
-1. [[Deployment examples|Deployment-examples]]
-1. [[Proxy examples|Proxy-examples]]
-1. [[Logrotate example|Logrotate example]]
+### Inspect
+1. [[Using the inspect command|Using-the-inspect-command]]
 
-### HTTPS
-1. [[Enabling HTTPS|Enabling-HTTPS]]
-1. [[Running a private vaultwarden instance with Let's Encrypt certs]]
+### Subnet
+1. [[Using the subnetting cheat sheet|Using-the-subnetting-cheat-sheet]]
+
+### TCP
+1. [[Using the TCP ping command|Using-the-TCP-ping-command]]
