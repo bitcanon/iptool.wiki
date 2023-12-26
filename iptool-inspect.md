@@ -61,7 +61,7 @@ iptool inspect 0a000001 ffffff00
 ## Output
 
 ### Default
-By default the output of the command is pretty basic:
+By default the output of the command is pretty basic.
 
 **Command**
 ```
@@ -86,7 +86,7 @@ Network Details:
 ```
 
 ### Verbose
-Run the command with the `--verbose` (or `-v`) flag to show detailed information:
+Run the command with the `--verbose` (or `-v`) flag to show detailed information.
 
 **Command**
 ```
