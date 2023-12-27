@@ -2,7 +2,7 @@
 
 The `tcp ping` command provided by the `iptool` utility facilitates continuous monitoring of connection status through TCP/IP. It achieves this by systematically probing any user selected port within the full range of available ports, from 1 to 65535.
 
-![iptool-tcp-ping](https://github.com/bitcanon/iptool/docs/img/iptool-tcp-ping.gif)
+![iptool-tcp-ping](https://github.com/bitcanon/iptool/blob/main/docs/img/iptool-tcp-ping.gif)
 
 ## Usage
 
@@ -36,65 +36,81 @@ You can use the flags to adjust how the program displays the results. This allow
 
 ## Output
 
-### Default
-By default the command prints all subnet masks:
+### Ping Continuously
+By default the command keeps pinging continuously until `Ctrl-C` is pressed.
 
 **Command**
 ```
-iptool subnet list
+iptool tcp ping www.github.com
 ```
 **Output**
 ```
-CIDR  Subnet Mask      Addresses   Wildcard Mask
---------------------------------------------------
- /32  255.255.255.255  1           0.0.0.0
- /31  255.255.255.254  2           0.0.0.1
- /30  255.255.255.252  4           0.0.0.3
- /29  255.255.255.248  8           0.0.0.7
- /28  255.255.255.240  16          0.0.0.15
- /27  255.255.255.224  32          0.0.0.31
- /26  255.255.255.192  64          0.0.0.63
- /25  255.255.255.128  128         0.0.0.127
- /24  255.255.255.0    256         0.0.0.255
- /23  255.255.254.0    512         0.0.1.255
- /22  255.255.252.0    1024        0.0.3.255
- /21  255.255.248.0    2048        0.0.7.255
- /20  255.255.240.0    4096        0.0.15.255
- /19  255.255.224.0    8192        0.0.31.255
- /18  255.255.192.0    16384       0.0.63.255
- /17  255.255.128.0    32768       0.0.127.255
- /16  255.255.0.0      65536       0.0.255.255
- /15  255.254.0.0      131072      0.1.255.255
- /14  255.252.0.0      262144      0.3.255.255
- /13  255.248.0.0      524288      0.7.255.255
- /12  255.240.0.0      1048576     0.15.255.255
- /11  255.224.0.0      2097152     0.31.255.255
- /10  255.192.0.0      4194304     0.63.255.255
-  /9  255.128.0.0      8388608     0.127.255.255
-  /8  255.0.0.0        16777216    0.255.255.255
-  /7  254.0.0.0        33554432    1.255.255.255
-  /6  252.0.0.0        67108864    3.255.255.255
-  /5  248.0.0.0        134217728   7.255.255.255
-  /4  240.0.0.0        268435456   15.255.255.255
-  /3  224.0.0.0        536870912   31.255.255.255
-  /2  192.0.0.0        1073741824  63.255.255.255
-  /1  128.0.0.0        2147483648  127.255.255.255
-  /0  0.0.0.0          4294967295  255.255.255.255
+Initiating 3-way handshakes with www.github.com (140.82.121.3) on port 443.
+Received SYN/ACK from 140.82.121.3: port=443 tcp_seq=1 time=20.92ms
+Received SYN/ACK from 140.82.121.3: port=443 tcp_seq=2 time=23.48ms
+Received SYN/ACK from 140.82.121.3: port=443 tcp_seq=3 time=20.86ms
+Received SYN/ACK from 140.82.121.3: port=443 tcp_seq=4 time=19.19ms
+Received SYN/ACK from 140.82.121.3: port=443 tcp_seq=5 time=19.72ms
+Received SYN/ACK from 140.82.121.3: port=443 tcp_seq=6 time=26.63ms
+Received SYN/ACK from 140.82.121.3: port=443 tcp_seq=7 time=19.8ms
+...
 ```
 
-### Selection
-Use the `--prefix-lengths` (or `-p`) flag to select the prefixes to display:
+### Number of Pings
+Use the `--count` (or `-c`) flag to enter the number of pings to run.
 
 **Command**
 ```
-iptool subnet list --prefix-lengths 8,16,24,30
+iptool tcp ping www.github.com -c 3
 ```
 **Output**
 ```
-CIDR  Subnet Mask      Addresses   Wildcard Mask
---------------------------------------------------
-  /8  255.0.0.0        16777216    0.255.255.255
- /16  255.255.0.0      65536       0.0.255.255
- /24  255.255.255.0    256         0.0.0.255
- /30  255.255.255.252  4           0.0.0.3
+Initiating 3-way handshakes with www.github.com (140.82.121.3) on port 443.
+Received SYN/ACK from 140.82.121.3: port=443 tcp_seq=1 time=19.04ms
+Received SYN/ACK from 140.82.121.3: port=443 tcp_seq=2 time=20.08ms
+Received SYN/ACK from 140.82.121.3: port=443 tcp_seq=3 time=20.25ms
+^C
+--- www.github.com ping statistics ---
+3 packets transmitted, 3 received, 0% packet loss, time 2.09s
+rtt min/avg/max/mdev = 19.04ms/19.79ms/20.25ms/320µs
+```
+
+### Delay between Pings
+Use the `--delay` (or `-d`) flag to define the amount of time to wait between pings, in milliseconds.
+
+**Command**
+Set the delay to 100 milliseconds, which is 10 pings per second.
+```
+iptool tcp ping www.github.com -d 100
+```
+**Output**
+```
+Initiating 3-way handshakes with www.github.com (140.82.121.3) on port 443.
+Received SYN/ACK from 140.82.121.3: port=443 tcp_seq=1 time=18.81ms
+Received SYN/ACK from 140.82.121.3: port=443 tcp_seq=2 time=20.15ms
+Received SYN/ACK from 140.82.121.3: port=443 tcp_seq=3 time=19.17ms
+Received SYN/ACK from 140.82.121.3: port=443 tcp_seq=4 time=19.57ms
+Received SYN/ACK from 140.82.121.3: port=443 tcp_seq=5 time=19.07ms
+Received SYN/ACK from 140.82.121.3: port=443 tcp_seq=6 time=18.63ms
+^C
+--- www.github.com ping statistics ---
+6 packets transmitted, 6 received, 0% packet loss, time 730ms
+rtt min/avg/max/mdev = 18.63ms/19.24ms/20.15ms/320µs
+```
+
+### Verbose Information
+Use the `--verbose` (or `-v`) flag to display more detailed output.
+
+**Command**
+```
+iptool tcp ping www.github.com -v
+```
+**Output**
+```
+Initiating 3-way handshakes with www.github.com (140.82.121.4) on port 443.
+[2023-12-27 15:23:31.1930595] Received SYN/ACK from 140.82.121.4: port=443 tcp_seq=1 time=18.62ms  mrtt=18.62ms
+[2023-12-27 15:23:32.2414083] Received SYN/ACK from 140.82.121.4: port=443 tcp_seq=2 time=18.74ms  mrtt=18.68ms
+[2023-12-27 15:23:33.2708860] Received SYN/ACK from 140.82.121.4: port=443 tcp_seq=3 time=20.15ms  mrtt=19.17ms
+[2023-12-27 15:23:34.2961796] Received SYN/ACK from 140.82.121.4: port=443 tcp_seq=4 time=18.14ms  mrtt=18.91ms
+...
 ```
