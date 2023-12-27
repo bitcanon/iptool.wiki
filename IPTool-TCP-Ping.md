@@ -2,6 +2,8 @@
 
 The `tcp ping` command provided by the `iptool` utility facilitates continuous monitoring of connection status through TCP/IP. It achieves this by systematically probing any user selected port within the full range of available ports, from 1 to 65535.
 
+![iptool-tcp-ping](https://github.com/bitcanon/iptool/docs/img/iptool-tcp-ping.gif)
+
 ## Usage
 
 Issue the command `iptool tcp ping --help` to display the help page.
