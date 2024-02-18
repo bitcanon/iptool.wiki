@@ -8,6 +8,7 @@
 
 ### Subnet Commands
 * [[iptool subnet list|iptool-subnet-list]]
+* [[iptool subnet split|iptool-subnet-split]]
 
 ### TCP Commands
 * [[iptool tcp|iptool-tcp]]
